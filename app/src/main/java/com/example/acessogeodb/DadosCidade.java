@@ -1,88 +1,107 @@
 package com.example.acessogeodb;
 
 public class DadosCidade {
-    private String id;
-    private String cidade;
-    private String estado;
-    private String pais;
-    private String cod_pais;
-    private String elevacao;
-    private String latitude;
-    private String longitude;
-    private int populacao;
-
-    public DadosCidade(String id, String cidade, String estado, String pais, String cod_pais, String elevacao, String latitude, String longitude, int populacao) {
-        this.id = id;
-        this.cidade = cidade;
-        this.estado = estado;
-        this.pais = pais;
-        this.cod_pais = cod_pais;
-        this.elevacao = elevacao;
-        this.latitude = latitude;
-        this.longitude = longitude;
-        this.populacao = populacao;
+    public int getId() {
+        return this.id;
     }
 
-    public String getId() {
-        return id;
+    @Override
+    public String toString() {
+        return "DadosCidade{" +
+                "id=" + id +
+                ", wikiDataId='" + wikiDataId + '\'' +
+                ", type='" + type + '\'' +
+                ", city='" + city + '\'' +
+                ", name='" + name + '\'' +
+                ", country='" + country + '\'' +
+                ", countryCode='" + countryCode + '\'' +
+                ", region='" + region + '\'' +
+                ", regionCode='" + regionCode + '\'' +
+                ", latitude=" + latitude +
+                ", longitude=" + longitude +
+                ", population=" + population +
+                '}';
     }
-    public void setId(String id) {
+
+    public void setId(int id) {
         this.id = id;
     }
-
-    public String getCidade() {
-        return cidade;
+    int id;
+    public String getWikiDataId() {
+        return this.wikiDataId;
     }
-    public void setCidade(String cidade) {
-        this.cidade = cidade;
+    public void setWikiDataId(String wikiDataId) {
+        this.wikiDataId = wikiDataId;
     }
-
-    public String getEstado() {
-        return estado;
+    String wikiDataId;
+    public String getType() {
+        return this.type;
     }
-    public void setEstado(String estado) {
-        this.estado = estado;
+    public void setType(String type) {
+        this.type = type;
     }
-
-    public String getPais() {
-        return pais;
+    String type;
+    public String getCity() {
+        return this.city;
     }
-    public void setPais(String pais) {
-        this.pais = pais;
+    public void setCity(String city) {
+        this.city = city;
     }
-
-    public String getCod_pais() {
-        return cod_pais;
+    String city;
+    public String getName() {
+        return this.name;
     }
-    public void setCod_pais(String cod_pais) {
-        this.cod_pais = cod_pais;
+    public void setName(String name) {
+        this.name = name;
     }
-
-    public String getElevacao() {
-        return elevacao;
+    String name;
+    public String getCountry() {
+        return this.country;
     }
-    public void setElevacao(String elevacao) {
-        this.elevacao = elevacao;
+    public void setCountry(String country) {
+        this.country = country;
     }
-
-    public String getLatitude() {
-        return latitude;
+    String country;
+    public String getCountryCode() {
+        return this.countryCode;
     }
-    public void setLatitude(String latitude) {
+    public void setCountryCode(String countryCode) {
+        this.countryCode = countryCode;
+    }
+    String countryCode;
+    public String getRegion() {
+        return this.region;
+    }
+    public void setRegion(String region) {
+        this.region = region;
+    }
+    String region;
+    public String getRegionCode() {
+        return this.regionCode;
+    }
+    public void setRegionCode(String regionCode) {
+        this.regionCode = regionCode;
+    }
+    String regionCode;
+    public double getLatitude() {
+        return this.latitude;
+    }
+    public void setLatitude(double latitude) {
         this.latitude = latitude;
     }
-
-    public String getLongitude() {
-        return longitude;
+    double latitude;
+    public double getLongitude() {
+        return this.longitude;
     }
-    public void setLongitude(String longitude) {
+    public void setLongitude(double longitude) {
         this.longitude = longitude;
     }
-
-    public int getPopulacao() {
-        return populacao;
+    double longitude;
+    public int getPopulation() {
+        return this.population;
     }
-    public void setPopulacao(int populacao) {
-        this.populacao = populacao;
+    public void setPopulation(int population) {
+        this.population = population;
     }
+    int population;
 }

@@ -47,18 +47,17 @@
             app:layout_constraintTop_toTopOf="parent" />
 
         <EditText
+            android:hint="São Paulo..."
             android:id="@+id/ipt_city"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:ems="1"
             android:inputType="text"
-            android:text=""
             android:textAlignment="center"
             android:textColor="@color/background"
             android:textColorHighlight="@color/box_string"
-            android:textColorHint="@color/grey_500"
-            android:textColorLink="@color/background"
-            android:textStyle="bold" />
+            android:textColorHint="@color/box_string"
+            android:textColorLink="@color/background"/>
 
         <Button
             android:id="@+id/botaoBusca"
@@ -87,17 +86,4 @@
             app:iconTintMode="src_atop"
             app:rippleColor="@color/background" />
     </LinearLayout>
-
-    <TextView
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_gravity="center_horizontal"
-        android:layout_marginTop="5dp"
-        android:fontFamily="monospace"
-        android:text="By Lucas Godoi &amp; Lucas Omar"
-        android:textAllCaps="false"
-        android:textColor="@color/background"
-        android:textSize="10dp"
-        android:textStyle="bold" />
-
 </LinearLayout>
