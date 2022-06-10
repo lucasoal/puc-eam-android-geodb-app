@@ -1,6 +1,5 @@
 package com.example.acessogeodb;
 
-import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
 import android.os.AsyncTask;
 import android.os.Bundle;
@@ -9,10 +8,12 @@ import android.view.View;
 import android.widget.Button;
 import android.widget.EditText;
 import android.widget.TextView;
-import org.json.JSONException;
-import org.json.JSONObject;
-import java.io.IOException;
+import android.widget.Toast;
 
+import com.google.gson.Gson;
+
+import java.io.IOException;
+import java.util.ArrayList;
 import okhttp3.OkHttpClient;
 import okhttp3.Request;
 import okhttp3.Response;
@@ -21,74 +22,61 @@ public class MainActivity extends AppCompatActivity {
     private static final String TAG = "MainActivity";
     private Button mBotaoBusca;
     private TextView mTextViewDados;
-//    Response response;
-    private String mAfirmacao;
-    private TextView mTextViewCityName;
+    private String mInputCidade;
+    Response response;
 
-
-//    método que busca os dados da cidade na api
-//
-    private class TarefaBuscaDadosCidades extends AsyncTask<Void, Void, DadosCidade> {
+    private class TarefaBuscaDadosCidades extends AsyncTask<Void, Void, ArrayList<DadosCidade>> {
         @Override
-        protected DadosCidade doInBackground(Void... params) {
-            DadosCidade dadosGeoDB = null;
+        protected ArrayList<DadosCidade> doInBackground(Void... params) {
 
             OkHttpClient client = new OkHttpClient();
-            String url = "https://wft-geo-db.p.rapidapi.com/v1/geo/cities/Q174";
-//            String url = "https://wft-geo-db.p.rapidapi.com/v1/geo/cities?namePrefix=arcos";
-
             Request request = new Request.Builder()
-                .url(url)
+                .url("https://wft-geo-db.p.rapidapi.com/v1/geo/cities?namePrefix=" + mInputCidade + "&languageCode=pt")
                 .get()
                 .addHeader("X-RapidAPI-Host", "wft-geo-db.p.rapidapi.com")
                 .addHeader("X-RapidAPI-Key", "c319c67ee9msh4235207ac907810p106a51jsnfeb0f0c03d49")
                 .build();
 
-            Response response = null;
+            ArrayList<DadosCidade> lista = new ArrayList<>();
+
             try {
                 response = client.newCall(request).execute();
                 String responseBody = response.body().string();
 
                 // parse do item recebido
-                JSONObject corpoJson = new JSONObject(responseBody);
-                JSONObject dataJsonObject = corpoJson.getJSONObject("data");
+                Gson gson = new Gson();
+                RootData rootData = gson.fromJson(responseBody, RootData.class);
+                lista.addAll(rootData.getData());
 
-                dadosGeoDB = new DadosCidade(
-                    dataJsonObject.getString("id"),
-                    dataJsonObject.getString("name"),
-                    dataJsonObject.getString("region"),
-                    dataJsonObject.getString("country"),
-                    dataJsonObject.getString("countryCode"),
-                    dataJsonObject.getString("elevationMeters"),
-                    dataJsonObject.getString("latitude"),
-                    dataJsonObject.getString("longitude"),
-                    (int) new Integer(dataJsonObject.getString("population"))
-                );
-
-//                Log.i(TAG, "doInBackground: " + responseBody);
-//                Log.i(TAG, "doInBackground/cidade: " + dataJsonObject.getString("name"));
-            } catch (IOException | JSONException e) {
+                Log.i(TAG, "doInBackground: " + lista);
+            } catch (IOException e) {
                 e.printStackTrace();
             }
-            return dadosGeoDB;
+            return lista;
         }
 
         @Override
-        public void onPostExecute(DadosCidade resultado) {
+        public void onPostExecute(ArrayList<DadosCidade> resultado) {
             Log.i(TAG, "onPostExecute: metodo executado");
-            if (resultado != null) {
-                Log.i(TAG, "onPostExecute: dados recebidos: " + resultado);
-                String texto =
-                    "Cidade: "      + resultado.getCidade() + "\n"  +
-                    "Estado: "      + resultado.getEstado() + "\n"  +
-                    "País: "        + resultado.getPais()   + "/"   + resultado.getCod_pais() + "\n" +
-                    "Habitantes: "  + resultado.getPopulacao()  + "\n"  +
-                    "Altitude: "    + resultado.getElevacao()   + "m"   + "\n" +
-                    "Latitude: "    + resultado.getLatitude()   + "\n"  +
-                    "Longitude: "   + resultado.getLongitude()  + "\n";
-                mTextViewDados = (TextView) findViewById(R.id.input_city_name);
-                mTextViewDados.setText(texto);
+            StringBuilder texto = new StringBuilder();
+
+            if(resultado.isEmpty()){
+                texto.append("NENHUMA CIDADE ENCONTRADA! ☹");
+            }else {
+                for (int i = 0; i < resultado.size(); i++) {
+                    Log.i(TAG, "onPostExecute: dados recebidos: " + resultado.get(i).getCity());
+                    String cidade = "\n" + (i + 1) +
+                            "º CIDADE ENCONTRADA:\n🏙  " + resultado.get(i).getCity() + "\n" +
+                            "🌆  Estado: " + resultado.get(i).getRegion() + "\n" +
+                            "🗺  País: " + resultado.get(i).getCountry() + "/" + resultado.get(i).getCountryCode() + "\n" +
+                            "👥  Habitantes: " + resultado.get(i).getPopulation() + "\n" +
+                            "🌐  Latitude: " + resultado.get(i).getLatitude() + "\n" +
+                            "🌐  Longitude: " + resultado.get(i).getLongitude() + "\n";
+                    texto.append(cidade);
+                }
             }
+            mTextViewDados = findViewById(R.id.input_city_name);
+            mTextViewDados.setText(texto.toString());
         }
     }
 
@@ -97,22 +85,27 @@ public class MainActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main);
 
-
-
-
-        mTextViewDados = findViewById(R.id.input_city_name);
         mBotaoBusca = (Button) findViewById(R.id.botaoBusca);
-        mBotaoBusca.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View view) {
-                EditText ed_txt = (EditText) findViewById(R.id.ipt_city);
-                String city_name= ed_txt.getEditableText().toString();
-                Log.i(TAG, "INPUT DA CIDADE >>> " + city_name);
-
-                AsyncTask<Void, Void, DadosCidade> tarefa = new TarefaBuscaDadosCidades();
-                tarefa.execute();
-            }
+        mTextViewDados = findViewById(R.id.input_city_name);
+        mBotaoBusca.setOnClickListener(view -> {
+            mTextViewDados.setText("");
+            getinput();
         });
     }
-    public void sair(View view) { finishAffinity();}
+
+    void getinput() {
+        EditText et = findViewById(R.id.ipt_city);
+        mInputCidade = et.getText().toString();
+
+        if (!mInputCidade.isEmpty()) {
+            AsyncTask<Void, Void, ArrayList<DadosCidade>> tar = new TarefaBuscaDadosCidades();
+            tar.execute();
+        } else {
+            Toast.makeText(this, "Nenhuma cidade solicitada", Toast.LENGTH_SHORT).show();
+        }
+    }
+
+    public void sair(View view) {
+        finishAffinity();
+    }
 }
