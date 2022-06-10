@@ -60,17 +60,18 @@ public class MainActivity extends AppCompatActivity {
             Log.i(TAG, "onPostExecute: metodo executado");
             StringBuilder texto = new StringBuilder();
 
-                Log.i(TAG, "onPostExecute: dados recebidos: " + resultado.get(0).getCity());
-                String cidade =
-                    "Cidade: "      + resultado.get(0).getCity()        + "\n"  +
-                    "Estado: "      + resultado.get(0).getRegion()      + "\n"  +
-                    "País: "        + resultado.get(0).getCountry()     + "/"   + resultado.get(0).getCountryCode() + "\n" +
-                    "Habitantes: "  + resultado.get(0).getPopulation()  + "\n" +
-                    "Latitude: "    + resultado.get(0).getLatitude()    + "\n" +
-                    "Longitude: "   + resultado.get(0).getLongitude()   + "\n";
+            for (int i=0; i < resultado.size(); i++) {
+                Log.i(TAG, "onPostExecute: dados recebidos: " + resultado.get(i).getCity());
+                String cidade = "\n" + (i+1) +
+                        "º CIDADE ENCONTRADA:\n" + resultado.get(i).getCity() + "\n" +
+                        "Estado: " + resultado.get(i).getRegion() + "\n" +
+                        "País: " + resultado.get(i).getCountry() + "/" + resultado.get(i).getCountryCode() + "\n" +
+                        "Habitantes: " + resultado.get(i).getPopulation() + "\n" +
+                        "Latitude: " + resultado.get(i).getLatitude() + "\n" +
+                        "Longitude: " + resultado.get(i).getLongitude() + "\n";
 
-            texto.append(cidade);
-
+                texto.append(cidade);
+            }
             mTextViewDados = findViewById(R.id.input_city_name);
             mTextViewDados.setText(texto.toString());
         }
