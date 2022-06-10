@@ -60,17 +60,20 @@ public class MainActivity extends AppCompatActivity {
             Log.i(TAG, "onPostExecute: metodo executado");
             StringBuilder texto = new StringBuilder();
 
-            for (int i=0; i < resultado.size(); i++) {
-                Log.i(TAG, "onPostExecute: dados recebidos: " + resultado.get(i).getCity());
-                String cidade = "\n" + (i+1) +
-                        "º CIDADE ENCONTRADA:\n" + resultado.get(i).getCity() + "\n" +
-                        "Estado: " + resultado.get(i).getRegion() + "\n" +
-                        "País: " + resultado.get(i).getCountry() + "/" + resultado.get(i).getCountryCode() + "\n" +
-                        "Habitantes: " + resultado.get(i).getPopulation() + "\n" +
-                        "Latitude: " + resultado.get(i).getLatitude() + "\n" +
-                        "Longitude: " + resultado.get(i).getLongitude() + "\n";
-
-                texto.append(cidade);
+            if(resultado.isEmpty()){
+                texto.append("NENHUMA CIDADE ENCONTRADA! ☹");
+            }else {
+                for (int i = 0; i < resultado.size(); i++) {
+                    Log.i(TAG, "onPostExecute: dados recebidos: " + resultado.get(i).getCity());
+                    String cidade = "\n" + (i + 1) +
+                            "º CIDADE ENCONTRADA:\n🏙  " + resultado.get(i).getCity() + "\n" +
+                            "🌆  Estado: " + resultado.get(i).getRegion() + "\n" +
+                            "🗺  País: " + resultado.get(i).getCountry() + "/" + resultado.get(i).getCountryCode() + "\n" +
+                            "👥  Habitantes: " + resultado.get(i).getPopulation() + "\n" +
+                            "🌐  Latitude: " + resultado.get(i).getLatitude() + "\n" +
+                            "🌐  Longitude: " + resultado.get(i).getLongitude() + "\n";
+                    texto.append(cidade);
+                }
             }
             mTextViewDados = findViewById(R.id.input_city_name);
             mTextViewDados.setText(texto.toString());
